@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ご確認事項への回答（経験概要）</title>
+<style>
+@page{ size: A4; margin: 13mm 14mm; }
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic","Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:#212a2e;font-size:9.6pt;line-height:1.72;background:#fff}
+h1{font-size:14.5pt;font-weight:700;margin:0 0 2pt;letter-spacing:.02em}
+.sub{color:#5b6a72;font-size:8.6pt;margin:0 0 8pt}
+.head{border-bottom:2px solid #0f5e66;padding-bottom:7pt;margin-bottom:9pt}
+.pre{font-size:8.8pt;color:#44525a;margin:0 0 10pt}
+.qa{border:1px solid #d5dde0;border-left:3px solid #0f5e66;border-radius:3px;margin:0 0 9pt;page-break-inside:avoid}
+.qa .q{background:#eef4f5;padding:4.5pt 10pt;font-weight:700;font-size:10.3pt;color:#0b474d}
+.qa .a{padding:6pt 10pt 7pt}
+dl{margin:0;display:grid;grid-template-columns:78pt 1fr;gap:3pt 10pt}
+dt{font-weight:700;color:#0f5e66;font-size:8.6pt;padding-top:1pt;letter-spacing:.04em}
+dd{margin:0}
+ul{margin:0;padding-left:13pt}
+li{margin:1.5pt 0}
+li::marker{color:#0f5e66}
+.close{font-size:8.6pt;color:#5b6a72;margin-top:8pt;border-top:1px solid #d5dde0;padding-top:6pt}
+b.kw{color:#0b474d}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>ご確認事項への回答（経験概要）</h1>
+  <p class="sub">① SharePointリストをデータソースとした開発　② Power Automate Desktop（PAD）　③ クラウドフロー＋PAD連携開発　④ Office Scripts</p>
+</div>
+
+<p class="pre">上場企業の管理部門におけるMicrosoft 365 Copilot導入推進・Copilot Studio／Power Platform実装支援、および前職の業務システム（会計・原価管理領域）ユーザーサポート統括（約3,000社対応）での経験に基づき、各項目についてアーキテクチャ・工夫した点・トラブルシューティングに絞って回答します。</p>
+
+<div class="qa">
+  <div class="q">① SharePointリストをデータソースとした開発</div>
+  <div class="a"><dl>
+    <dt>アーキテクチャ</dt><dd>申請受付〜承認〜進捗管理の業務システムを、Forms（入力）→<b class="kw">親子2リスト</b>（申請ヘッダ＋明細タスク）→Power Automate（受付・承認・進捗更新・通知の4フロー）→Approvals承認の構成で構築。リストを<b class="kw">「受付台帳」「処理キュー」「参照マスタ」の3役</b>で使い分ける連携パターンを体系化し、受付側はCreate itemのみ・処理側はトリガー条件で取り出す<b class="kw">キュー疎結合</b>を標準形としています。可視化はまずJSONビュー書式（ガントチャート・ステータス色分け）で行い、アプリ化は必要になった段階で行う二段構えです。</dd>
+    <dt>工夫した点</dt><dd>
+      <ul>
+        <li>標準コネクタのみ（追加ライセンス費ゼロ）という制約下での設計を徹底し、機能ごとに課金境界を確認してから構成を確定。</li>
+        <li>無限ループ防止は<b class="kw">トリガー条件</b>（更新者除外・状態列判定）で実装。起動前に評価されるためAPI消費や実行履歴の汚染がなく、Conditionアクション分岐より優位。</li>
+        <li>5,000件のリストビューしきい値を前提に、インデックス列＋絞り込みビューの設計と、完了データを別リストへ移す<b class="kw">アーカイブフロー</b>を併設して現役リストを小さく維持。</li>
+        <li>二重処理防止は「同時実行制御の並列度1＋処理中フラグの即時更新（悲観ロック代わり）」の組み合わせ。</li>
+      </ul>
+    </dd>
+    <dt>トラブル対応</dt><dd>
+      <ul>
+        <li>5,000件超のリストでフィルタクエリが0件を返す事象 → ページネーション有効化＋インデックス列でのフィルタに変更して解決。</li>
+        <li>参照系列（参照・ユーザー列）が多いリストでGet itemsが失敗 → 1クエリ12列の制限が原因。「ビューで列を制限」で回避。</li>
+        <li>必須列の後付けで既存フローが検証エラー → 列設計を先に固定し、変更時は影響フローの棚卸しを行う運用に変更。</li>
+        <li>同時実行制御は一度有効化すると画面から戻せないため、定義エクスポート・編集での対処手順を整備。</li>
+      </ul>
+    </dd>
+  </dl></div>
+</div>
+
+<div class="qa">
+  <div class="q">② Power Automate Desktop（PAD）</div>
+  <div class="a"><dl>
+    <dt>アーキテクチャ</dt><dd>コネクタ・APIのない業務アプリへの入力自動化を構築・運用してきました。<b class="kw">Excel／CSVを中間インターフェース</b>に置き、データ加工は前段（フロー・スクリプト側）に寄せて、PADには「ファイル操作と画面転記」だけを持たせる分担で実装しています。画面直打ちに全処理を持たせないこの構成は、画面変更時の修正範囲を最小にするための自分なりの定石です。</dd>
+    <dt>工夫した点</dt><dd>
+      <ul>
+        <li>UI要素セレクタは自動生成のまま使わず、<b class="kw">動的ID・位置番号を削って安定属性のみ残す</b>編集を標準にしていました。1要素に複数セレクタを登録し、フォールバックで拾わせる方式です。</li>
+        <li>待機は固定Waitではなく「要素／ウィンドウを待機＋タイムアウト」で組み、表示遅延起因の失敗を抑えました。</li>
+        <li>例外処理は「アクション単位のリトライ＋ブロックエラー処理（try-catch相当）」の二層で構成し、失敗時のエラールート（記録・通知・安全停止）を必ず設けていました。</li>
+      </ul>
+    </dd>
+    <dt>トラブル対応</dt><dd>
+      <ul>
+        <li>作成環境では動くフローが実行環境で「要素が見つからない」→ 画面解像度・DPI・ウィンドウ状態の差異が原因と特定し、解像度の統一（無人実行では明示設定）とセレクタ属性の見直しで解決しました。</li>
+        <li>PADはバージョンの前方互換がないため、作成環境と実行環境のバージョン統一を運用ルールにしました。</li>
+        <li>予期しないダイアログでの停止 → 出現し得るポップアップの分岐処理を追加し、あわせて処理単位を細分化して「どこまで入力済みか」を失敗時に判定できるようにしました。</li>
+      </ul>
+    </dd>
+  </dl></div>
+</div>
+
+<div class="qa">
+  <div class="q">③ Power Automate Cloud＋PAD連携開発</div>
+  <div class="a"><dl>
+    <dt>アーキテクチャ</dt><dd>SharePointリスト受付→クラウドフローで検証・整形→<b class="kw">「デスクトップフローを実行」アクション</b>（マシンへの直接接続・入出力変数で受け渡し）→処理結果をリストの状態列へ書き戻し、失敗時は実行後条件（run after）分岐でTeams通知——という構成。件数増を見込む場合は、キュー（リストまたはWork queues）を挟んだ疎結合とし、試行回数列による再投入・優先度制御を設計に含めます。実行モードは要件から先に確定します（有人＝サインイン中セッションが前提／無人＝別ライセンスとセッション条件が前提、と要件が根本的に異なるため）。</dd>
+    <dt>工夫した点</dt><dd>
+      <ul>
+        <li>エラーハンドリングは<b class="kw">Scope（Try-Catch-Finally）構成</b>を標準形とし、result()関数で失敗アクションと詳細を抽出→エラーログ用リストへ記録→実行URL付きで通知。</li>
+        <li>接続とフロー所有をユーザー個人に紐付けない設計（共同所有者・接続の付け替え手順を含む）で、担当者の異動・退職でフローが止まらない構えを整備。</li>
+        <li>ライセンス境界（どの構成なら追加費用が発生するか）を構成検討の最初に確定し、費用根拠込みで提示。</li>
+      </ul>
+    </dd>
+    <dt>トラブル対応</dt><dd>
+      <ul>
+        <li>有人実行が画面ロック中に失敗 → 有人モードのセッション要件（ロック解除中のみ）が原因。夜間・離席時間帯の処理は無人モード前提に構成を変更。</li>
+        <li>親のクラウドフローを取り消しても子のデスクトップフローが止まらない → 非同期パターン設定の仕様を確認し、停止手順を運用手順に明記。</li>
+        <li>多要素認証・条件付きアクセスのポリシー変更後に接続が失効 → 接続所有アカウントの扱い（ポリシー適用範囲・再認証手順）を整理して復旧。</li>
+      </ul>
+    </dd>
+  </dl></div>
+</div>
+
+<div class="qa">
+  <div class="q">④ Office Scripts</div>
+  <div class="a"><dl>
+    <dt>アーキテクチャ</dt><dd>クラウドフローのExcelコネクタは「テーブル必須・1行ずつの処理で低速」という制約があるため、<b class="kw">Excel帳票の整形・転記はOffice Scriptsに集約</b>する分担で実装してきました。SharePointリストのデータはGet items→Select整形→配列を一括でスクリプトへ渡し、setValuesで一括書き込みする形です。スクリプト（.osts）は個人のOneDriveではなく<b class="kw">SharePointライブラリに集約</b>し、「SharePointライブラリからスクリプトを実行」で呼び出す構成にしました（作成者異動時にスクリプトが失われる事態の回避と、バージョン・権限管理のためです）。TypeScriptはエージェント開発（Agents Toolkitによるカスタムエンジン構築）でも使用しています。</dd>
+    <dt>工夫した点</dt><dd>
+      <ul>
+        <li>性能面は「getValuesで一括読み→ローカル配列で加工→一括書き」を徹底し、ループ内のセルアクセスやログ出力を排除しました（同期通信の多発による極端な低速化を防ぐためです）。</li>
+        <li>大量行は分割呼び出しで実行時間の上限とペイロード上限を回避し、再計算が重いブックは計算モードを手動化してから書き込むようにしました。</li>
+        <li>VBA資産は「ブック内の処理＝スクリプトへ移行／ブック外の処理（メール送信・ファイル操作・イベント起動）＝フロー側のアクションへ<b class="kw">責務分割</b>」で整理しました。書き換えが見合わない複雑なマクロは温存し、PAD経由で実行する構成で対応しています（マクロはクラウドフローから直接実行できないため）。</li>
+      </ul>
+    </dd>
+    <dt>トラブル対応</dt><dd>
+      <ul>
+        <li>手動実行では動くスクリプトがフロー実行時のみ失敗 → 外部API呼び出し（fetch）やアクティブセル系APIがフロー実行では使えない仕様が原因と特定し、外部連携はフロー側のHTTPアクションに移して結果をパラメータで渡す構成に変更しました。</li>
+        <li>日次帳票の日付が1日ずれる → フロー実行時はタイムゾーンが常にUTCになる仕様が原因でした。日付はISO文字列で受け渡し、変換をフロー側で実装して解消しました。</li>
+        <li>書き込みが不定期に失敗 → 利用者がブックを開いたままの競合と、コネクタ利用後のファイルロックが原因でした。書き込み先ブックの運用ルール（編集時間帯の分離）を整備して解消しました。</li>
+      </ul>
+    </dd>
+  </dl></div>
+</div>
+
+<p class="close">補足：対象業務領域（請求書・見積・経費精算など）の実装構成案や、各構成のライセンス・費用境界の整理資料は別途ご提示可能です。</p>
+
+</body>
+</html>

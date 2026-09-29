@@ -1,0 +1,277 @@
+<title>技術力証明資料</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --ink:#1e2a30; --sub:#5b6a72; --faint:#8b979d;
+  --ground:#f5f7f8; --card:#ffffff; --line:#d9e1e4; --line-soft:#e8edef;
+  --accent:#0f5e66; --accent-soft:#e3eef0; --accent-ink:#0b474d;
+  --copper:#a05f1a; --copper-soft:#f6ede1;
+  --ok:#1d6b3a; --ok-soft:#e4f1e8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e4e9eb; --sub:#9fadb4; --faint:#75838a;
+    --ground:#12181b; --card:#1a2226; --line:#2e3b41; --line-soft:#263136;
+    --accent:#5cb8bf; --accent-soft:#173237; --accent-ink:#8ed2d8;
+    --copper:#d99a55; --copper-soft:#33261a;
+    --ok:#6dbb8a; --ok-soft:#1a2f22;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e4e9eb; --sub:#9fadb4; --faint:#75838a;
+  --ground:#12181b; --card:#1a2226; --line:#2e3b41; --line-soft:#263136;
+  --accent:#5cb8bf; --accent-soft:#173237; --accent-ink:#8ed2d8;
+  --copper:#d99a55; --copper-soft:#33261a;
+  --ok:#6dbb8a; --ok-soft:#1a2f22;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-size:14.5px;line-height:1.85;margin:0}
+.page{max-width:860px;margin:0 auto;padding:48px 22px 72px}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP","Yu Gothic UI",sans-serif;line-height:1.4;text-wrap:balance}
+
+/* ── letterhead ── */
+.lh{border-top:3px solid var(--accent);background:var(--card);border-bottom:1px solid var(--line);padding:30px 34px 24px;margin-bottom:34px}
+.lh .doc-eyebrow{font-size:11.5px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.lh h1{font-size:27px;font-weight:900;margin:0 0 4px}
+.lh .doc-sub{color:var(--sub);font-size:13px;margin:0 0 18px}
+.lh-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px 28px;border-top:1px solid var(--line-soft);padding-top:14px}
+.lh-meta div{display:flex;gap:10px;font-size:12.5px;padding:3px 0}
+.lh-meta dt{color:var(--faint);min-width:7em;flex-shrink:0;font-weight:500;letter-spacing:.04em}
+.lh-meta dd{margin:0;color:var(--ink)}
+.lh-note{font-size:11.5px;color:var(--faint);margin-top:12px}
+
+/* ── sections ── */
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 34px 28px;margin-bottom:22px}
+h2{font-size:18px;font-weight:700;margin:0 0 4px;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.1em}
+.h2-lead{color:var(--sub);font-size:12.5px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+h3{font-size:14.5px;font-weight:700;margin:20px 0 8px;color:var(--accent-ink)}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:5px 0}
+li::marker{color:var(--accent)}
+.small{font-size:12px;color:var(--sub)}
+
+/* ── summary strengths ── */
+.str-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 4px}
+.str{border:1px solid var(--line);border-radius:6px;padding:13px 15px;background:var(--ground)}
+.str b{display:block;font-size:13.5px;color:var(--accent-ink);margin-bottom:4px}
+.str span{font-size:12.5px;color:var(--sub);display:block;line-height:1.7}
+
+/* ── answer cards ── */
+.chip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;border-radius:3px;padding:2px 10px;vertical-align:2px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.near{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.plan{background:var(--copper-soft);color:var(--copper)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--sub);margin:10px 0 20px;padding:10px 14px;background:var(--ground);border-radius:6px;border:1px solid var(--line-soft)}
+.ans{border:1px solid var(--line);border-radius:6px;margin:0 0 16px;overflow:hidden}
+.ans .ans-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 18px;background:var(--ground);border-bottom:1px solid var(--line)}
+.ans .ans-hd b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14.5px}
+.ans .ans-bd{padding:14px 18px 16px}
+.ans dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:6px 14px;font-size:13.5px}
+.ans dt{color:var(--faint);font-weight:700;font-size:12px;padding-top:2px;letter-spacing:.04em}
+.ans dd{margin:0}
+.ans dd ul{margin:0;padding-left:18px}
+
+/* ── tables ── */
+.tblwrap{overflow-x:auto;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--ground);border-bottom:2px solid var(--accent);padding:7px 12px;text-align:left;font-size:11.5px;letter-spacing:.08em;color:var(--sub);white-space:nowrap}
+td{border-bottom:1px solid var(--line-soft);padding:8px 12px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;background:var(--accent-soft);color:var(--accent-ink);border-radius:3px;padding:1px 8px;margin:1px 3px 1px 0;white-space:nowrap}
+
+/* ── flows ── */
+.flowbox{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:12px 0;background:var(--ground)}
+.flowbox b.fl-t{display:block;font-size:13.5px;color:var(--accent-ink);margin-bottom:8px;font-family:"Zen Kaku Gothic New",sans-serif}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.flow .st{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:4px 11px;font-size:12px;font-weight:500}
+.flow .ar{color:var(--accent);font-weight:700;font-size:12px}
+.flowbox .fl-n{font-size:12px;color:var(--sub);margin:2px 0 0}
+
+.pagefoot{color:var(--faint);font-size:11.5px;text-align:center;margin-top:30px;line-height:1.9}
+@media print{
+  body{background:#fff}
+  .page{padding:0}
+  section,.lh{border:none;padding:14px 4px;break-inside:avoid}
+}
+</style>
+
+<div class="page">
+
+<div class="lh">
+  <div class="doc-eyebrow">SKILL PORTFOLIO ／ 派遣元提出用</div>
+  <h1>技術力証明資料</h1>
+  <p class="doc-sub">Microsoft 365・Power Platform・生成AI領域 — 経験確認事項への回答と実績・実装構想</p>
+  <dl class="lh-meta">
+    <div><dt>作成日</dt><dd>2026年9月3日</dd></div>
+    <div><dt>氏名</dt><dd>（提出時に記入）</dd></div>
+    <div><dt>対象案件</dt><dd>リース会社 情報システム部門（Azure OpenAI・Microsoft 365 Copilot・Power Platform による業務効率化）</dd></div>
+    <div><dt>本資料の性質</dt><dd>企業側確認事項①〜④への回答＋根拠となる実績・知識の整理</dd></div>
+  </dl>
+  <p class="lh-note">※守秘義務により、現参画先・前職の企業名は業種表記としています。記載の実績はすべて実在の成果物（設計書・手順書・稼働物）に基づき、誇張・推定値を含みません。</p>
+</div>
+
+<section>
+  <h2><span class="no">01</span>要約 — 経歴の軸と強み</h2>
+  <p class="h2-lead">30秒で全体像を掴んでいただくための要約です。</p>
+  <p><b>業務システムのユーザーサポート統括（約3,000社対応・会計/原価管理領域）→ 上場企業でのMicrosoft 365 Copilot全社導入推進・Copilot Studio/Power Platform実装支援</b>という経歴で、「利用部門へのヒアリング→企画→設計→実装→定着支援→統制文書化」を一人で一気通貫できることが最大の特徴です。本案件の「ユーザーとの距離が近く、かつエンジニアスキルが求められる」という性質に、経歴の軸がそのまま一致します。</p>
+  <div class="str-grid">
+    <div class="str"><b>① ライセンス境界とコスト設計に強い</b><span>「E3のみで何ができるか／どこからPremium・従量課金か」を機能単位で判定し、追加費用ゼロの連携パターン集や課金境界表を作成してきた実績。稟議に耐える費用根拠を自分で組めます。</span></div>
+    <div class="str"><b>② ヒアリング起点の内製実装</b><span>サポート統括時代からの「相談の意図を汲み取る」力を土台に、現場の困りごとを聞き取り、SharePointリスト＋フロー＋エージェントの実装まで運ぶ進め方を実務で継続しています。</span></div>
+    <div class="str"><b>③ 一次情報での高速キャッチアップ</b><span>Microsoft Learn・公式発表への照合を前提とした調査手法を確立しており、変化の速い領域（Copilot課金改定・機能廃止等）を「確認済みの事実」と「未確認」を区別して整理できます。</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>確認事項①〜④への回答</h2>
+  <p class="h2-lead">経験の有無を誇張なく区分し、根拠となる実績と保有知識を添えて回答します。</p>
+  <div class="legend">
+    <span><span class="chip ok">実績あり</span>　実務で構築・納品した成果物が存在</span>
+    <span><span class="chip near">近接実績＋即応可</span>　構成要素の大半に実績があり、残る要素は検証環境で短期習得可能</span>
+    <span><span class="chip plan">知識整備済</span>　実務記録はないが、仕様・制限・設計定石を一次情報ベースで整理済み</span>
+  </div>
+
+  <div class="ans">
+    <div class="ans-hd"><b>① SharePointリストをデータソースとした開発</b><span class="chip ok">実績あり</span></div>
+    <div class="ans-bd"><dl>
+      <dt>実績</dt><dd>
+        <ul>
+          <li><b>設定変更タスク管理システム</b>：Forms×Lists×Power Automateによる申請〜承認〜進捗管理。親子2リスト構成＋フロー4本＋Approvals承認、PnP JSON ビュー書式によるガントチャート表示。E3範囲内・追加費用ゼロで設計。</li>
+          <li><b>ゼロコスト連携パターン集（P1〜P10）</b>：「SharePointリスト統一・自律起動禁止・キュー疎結合」の3原則で、リストを受付台帳・処理キュー・マスタとして使う連携パターンを体系化し社内提示。</li>
+          <li>Copilot Studioエージェント群の入出力の受け皿・台帳としてのリスト設計（複数案件）。</li>
+        </ul>
+      </dd>
+      <dt>保有知識</dt><dd>リストビューしきい値5,000件（SPOでは変更不可・インデックス列とビュー設計で回避）、参照系列12列/クエリの制限、Get itemsのページネーション上限がライセンスで異なる点（M365のみ5,000件／Premium系10万件）、トリガー条件による無限ループ防止、同時実行制御の不可逆性、リスト標準承認機能（2024〜25年展開）とApprovalsの使い分け——等の制限値・定石を整理済み。</dd>
+    </dl></div>
+  </div>
+
+  <div class="ans">
+    <div class="ans-hd"><b>② Power Automate Desktop（PAD）</b><span class="chip plan">知識整備済</span></div>
+    <div class="ans-bd"><dl>
+      <dt>現状</dt><dd>実務での構築実績はありません（クラウドフロー側の実務は多数）。誇張せずこの前提で回答します。</dd>
+      <dt>保有知識</dt><dd>
+        <ul>
+          <li>適用判断：公式の位置づけ（コネクタもAPIもないアプリケーションとの連携手段）に基づき、「コネクタのある系はクラウドフロー、PADはレガシー基幹・端末系に限定」する設計論。</li>
+          <li>ライセンス構造：無償範囲（ローカル有人実行まで）／Premium ¥2,248=有人・マシン登録／Process ¥22,488=無人1ボット、の境界。無人でも登録者・接続作成者にPremiumが必要な点。</li>
+          <li>運用のはまりどころ：無人実行のセッション条件（Win10/11はアクティブセッションがあると実行不可）、RDP解像度差によるセレクタ破損と解像度明示設定、PADバージョンの前方互換なし、等。</li>
+        </ul>
+      </dd>
+      <dt>充足計画</dt><dd>90日試用版がPremium相当＋無人実行込みのため、手元のWindows 11 Pro環境で即検証可能。Microsoft公式のPL-500ラボ（クラウドフロー→デスクトップフロー連携）を教材に、レコーダー→セレクタ編集→例外処理→無人実行の順で習得予定。</dd>
+    </dl></div>
+  </div>
+
+  <div class="ans">
+    <div class="ans-hd"><b>③ Power Automate Cloud＋PAD連携開発</b><span class="chip near">近接実績＋即応可</span></div>
+    <div class="ans-bd"><dl>
+      <dt>実績</dt><dd>連携アーキテクチャの<b>クラウド側は実務実績が多数</b>：トリガー設計・リストによるキュー疎結合・Approvals承認・Scope（Try-Catch-Finally）によるエラーハンドリング・失敗時Teams通知・ライセンス境界設計。エージェントフロー（Copilot Studio連携）の構築・課金検証も実施済み。</dd>
+      <dt>保有知識</dt><dd>「デスクトップフローを実行」アクション＋マシン/マシングループ直接接続が現行唯一の方式（旧ゲートウェイ方式は2023年廃止）、入出力変数（入力上限2MB）、有人/無人/Picture-in-Pictureの3実行モードの要件差、Work queuesによる疎結合とSLA監視、Automation Centerでの横断監視、Key Vault連携での資格情報ローテーション対応——を整理済み。</dd>
+      <dt>充足計画</dt><dd>PAD接続部分（マシン登録〜実行）のみが未経験のため、②の検証と同時に「SharePointリスト受付→クラウドフロー→無人PAD→結果書き戻し」の参照構成を個人環境で一巡させる計画です。</dd>
+    </dl></div>
+  </div>
+
+  <div class="ans">
+    <div class="ans-hd"><b>④ Office Scripts</b><span class="chip plan">知識整備済</span></div>
+    <div class="ans-bd"><dl>
+      <dt>現状</dt><dd>実務での構築実績はありません。近接実績として、<b>TypeScript</b>はMicrosoft 365 Agents Toolkitによるカスタムエンジンエージェント開発で使用経験があり、Excel/Word/PowerPointの自動生成・整形はPowerShell＋COM操作での納品実績が多数あります（言語・対象の両面で学習コストは小さい見込みです）。</dd>
+      <dt>保有知識</dt><dd>
+        <ul>
+          <li>費用上の位置づけ：Excel Online (Business)コネクタは<b>標準コネクタ＝E3のみで追加費用ゼロ</b>で使える数少ないサーバーサイドExcel自動化である点。</li>
+          <li>制限値：同期120秒タイムアウト・1,600回/日/ユーザー・要求応答5MB・フロー実行時は外部fetch不可・タイムゾーンは常にUTC（日次帳票の日付ずれ対策が必要）。</li>
+          <li>VBAとの境界：xlsm内マクロはクラウドフローから実行不可（公式明記）→Office Scripts書き直しかPAD経由温存かの判断軸、イベント・UserForm・他アプリ操作は移植不可でフロー側へ責務分割する移行設計。スクリプトはSharePointライブラリ集約で属人化を防ぐ運用。</li>
+        </ul>
+      </dd>
+      <dt>充足計画</dt><dd>公式サンプル（CSV→Excel変換／大量データ分割書き込み／SharePointリスト⇔Excel転記）を個人テナントで実装し、実戦レベルまで引き上げる計画です。</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>主要実績（現参画先での成果物・抜粋）</h2>
+  <p class="h2-lead">空調設備業・上場企業（約1,500名規模）の管理部門にて、M365 Copilot全社導入とCopilot Studio/Power Platform展開を支援。いずれも実在の納品物です。</p>
+  <div class="tblwrap"><table>
+    <tr><th>成果物</th><th>規模・形式</th><th>主な使用技術</th></tr>
+    <tr><td>M365 Copilot統制の統一正式ドキュメント一式</td><td class="num">18点（Excel/Word/PPT・3版改訂）</td><td><span class="tag">DLP</span><span class="tag">環境ガバナンス</span><span class="tag">ライセンス設計</span></td></tr>
+    <tr><td>保守点検アシスタント（カスタムエンジンエージェント）</td><td class="num">設計書33枚＋手順書43頁＋稼働検証済</td><td><span class="tag">Copilot Studio</span><span class="tag">Agents Toolkit</span><span class="tag">TypeScript</span><span class="tag">Adaptive Card</span></td></tr>
+    <tr><td>基幹システム登録基準回答エージェント</td><td class="num">設計書29枚＋手順書＋承認依頼書</td><td><span class="tag">クラシック分岐</span><span class="tag">エージェントフロー</span><span class="tag">Dataverse</span></td></tr>
+    <tr><td>汎用3エージェント（経費・人件費・ヘルプデスク）</td><td class="num">設計書pptx×3＋手順書docx×3</td><td><span class="tag">Copilot Studio</span><span class="tag">共通アーキテクチャ化</span></td></tr>
+    <tr><td>社内PCヘルプデスク向けトラブルナビ</td><td class="num">22事象44対処の段階対処チェーン設計</td><td><span class="tag">Copilot Studio</span><span class="tag">ナレッジ設計</span></td></tr>
+    <tr><td>設定変更タスク管理システム（機能構成設計）</td><td class="num">親子2リスト＋フロー4本</td><td><span class="tag">SharePointリスト</span><span class="tag">Forms</span><span class="tag">Power Automate</span><span class="tag">Approvals</span></td></tr>
+    <tr><td>4管理センター全機能一覧マトリクス</td><td class="num">609行（M365/PPAC/Purview/Entra）</td><td><span class="tag">管理センター横断</span><span class="tag">Learn照合</span></td></tr>
+    <tr><td>調査報告書群（DLP・監査ログ／接続方式／Box連携／市民開発統制 ほか）</td><td class="num">十数本（各10〜19章構成）</td><td><span class="tag">Purview</span><span class="tag">Graph</span><span class="tag">課金境界検証</span></td></tr>
+    <tr><td>PowerShellツール3本（PC診断GUI・Entra情報収集・タスク管理）</td><td class="num">実機検収済（PowerShell 5.1）</td><td><span class="tag">PowerShell</span><span class="tag">GUI</span><span class="tag">Entra ID</span></td></tr>
+    <tr><td>利用率向上・業務特化エージェント提案書</td><td class="num">pptx 13枚×2部</td><td><span class="tag">公開統計に基づく提案設計</span></td></tr>
+  </table></div>
+  <p class="small">前職：工事原価管理システムの開発販売会社にて、約3,000社のユーザーサポート業務を統括（製品検証・操作説明・導入支援・コンテンツ作成）。会計・原価管理の業務知識と「問い合わせの背景を汲み取る」対応力はこの期間に形成されたものです。</p>
+</section>
+
+<section>
+  <h2><span class="no">04</span>対象業務への実装構想（請求書・見積・経費精算）</h2>
+  <p class="h2-lead">2026年9月時点の一次情報調査に基づく設計案です（実装前提の構想であり、実際の適用は現場ヒアリングでの業務確認が先行します）。</p>
+
+  <div class="flowbox">
+    <b class="fl-t">A. 受領請求書の処理（照合〜基幹入力）</b>
+    <div class="flow">
+      <span class="st">メール添付/スキャン受領</span><span class="ar">→</span>
+      <span class="st">AI Builder請求書処理 or Document Intelligence（日本語・円対応）で抽出</span><span class="ar">→</span>
+      <span class="st">SharePointリスト台帳へ（信頼度スコアで自動/人手確認を振り分け）</span><span class="ar">→</span>
+      <span class="st">発注・検収データと照合＋承認</span><span class="ar">→</span>
+      <span class="st">会計システムへ登録（API/CSVを優先、無ければ無人PAD）</span>
+    </div>
+    <p class="fl-n">費用境界：抽出はAI Builder（Copilot Credits消費）またはAzure従量（Document Intelligence 約¥1.6〜4.8/頁）。リスト・承認・通知はE3範囲。PAD無人化時のみProcessライセンス。適格請求書番号は国税庁公表システムWeb-APIでの自動照合を組み込み可能。</p>
+  </div>
+
+  <div class="flowbox">
+    <b class="fl-t">B. 見積業務（受領見積書のデータ化／見積作成の型化）</b>
+    <div class="flow">
+      <span class="st">取引先ごとに様式が異なる見積書</span><span class="ar">→</span>
+      <span class="st">LLM型抽出（Azure Content Understanding：学習不要・信頼度＋出典つき）</span><span class="ar">→</span>
+      <span class="st">確認キュー→登録</span>
+    </div>
+    <div class="flow">
+      <span class="st">見積作成側</span><span class="ar">→</span>
+      <span class="st">Power Apps＋料率マスタ（リスト）＋採番・版管理</span><span class="ar">→</span>
+      <span class="st">金額別の段階承認</span><span class="ar">→</span>
+      <span class="st">Office Scriptsで帳票整形・出力</span>
+    </div>
+    <p class="fl-n">「様式が不揃いな帳票はLLM型で解く」構成は、リース業界で公表済みの先行事例（見積書からの資産登録自動化・年1.2万時間削減見込み）と同型を内製で狙うものです。</p>
+  </div>
+
+  <div class="flowbox">
+    <b class="fl-t">C. 経費精算系（内製と市販SaaSの境界判断つき）</b>
+    <div class="flow">
+      <span class="st">申請（親子リスト構成）</span><span class="ar">→</span>
+      <span class="st">領収書抽出＋規程チェック（上限額・科目のAI判定）</span><span class="ar">→</span>
+      <span class="st">承認マトリクス（Approvals）</span><span class="ar">→</span>
+      <span class="st">仕訳・振込データ生成</span>
+    </div>
+    <p class="fl-n">電子帳簿保存法の検索要件（取引年月日・金額・取引先）をリストの列設計で担保する前提。交通系IC取込・経路検索など市販SaaSが構造的に優位な領域は内製対象から外す——という適用範囲の線引きまで含めて設計するのが方針です。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>継続学習と検証環境 — 技術力の維持方法</h2>
+  <p class="h2-lead">「今できること」だけでなく「変化に追随し続ける仕組み」を持っていることの証明です。</p>
+  <h3>個人検証環境の保有</h3>
+  <ul>
+    <li>個人テナント（Microsoft 365 Business Premium＋M365 Copilot 各1席）を自費保有し、<b>組織テナントでは試しにくい検証</b>——エージェントの公開資格、課金レートの実測（No charge範囲の確認）等——を個人環境で完結させた実績があります。</li>
+    <li>Windows 11 Pro環境＋Power Automate 90日試用（Premium相当・無人実行込み）により、PAD・クラウド連携・Office Scriptsの検証を追加費用最小で実施できます。</li>
+  </ul>
+  <h3>一次情報ベースの調査手法</h3>
+  <ul>
+    <li>調査は「主張ごとにMicrosoft Learn・公式発表へ照合し、確認済み／未確認／訂正を明示する」方式で行っています。直近では本案件に向けて、Azure OpenAI領域（全18章）と確認事項4項目（全8章）の自習用調査資料を作成済みです。</li>
+  </ul>
+  <h3>2026年時点の主要動向の把握（抜粋）</h3>
+  <ul>
+    <li>Azure AI Foundry の「Microsoft Foundry」への改称と、Azure OpenAI On Your Data の廃止予定（2026年10月）→後継となる Foundry IQ への移行を把握。</li>
+    <li>AI Builderクレジットの廃止（2026年11月）と Copilot Credits への課金統一、M365 Copilotライセンスの No charge 範囲の現行仕様。</li>
+    <li>CoE Starter Kit / Automation Kit のメンテナンス終了と、Power Platform管理センター標準機能（Inventory・Monitor 等）への統制移行。</li>
+    <li>SharePoint ACS/アドインモデルの完全廃止（2026年4月）に伴う既存連携の棚卸し要否。</li>
+    <li>新リース会計基準（2027年4月強制適用）が業界のシステム・事務に与える影響と、契約書AI読み取りが監査法人の標準手法になりつつある動向。</li>
+  </ul>
+</section>
+
+<p class="pagefoot">本資料は派遣元社内の選考用資料であり、顧客への直接提出を想定していません。<br>記載の実績は成果物（設計書・手順書・稼働物）として現存するもののみです。技術仕様・価格は2026年9月3日時点のMicrosoft公式情報に基づきます。</p>
+
+</div>
